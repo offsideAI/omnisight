@@ -1,0 +1,73 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "mac",
+      "displayName": "macOS / Linux: core, software renderer, tests",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mac",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "mac-asan",
+      "displayName": "Tests under AddressSanitizer + UndefinedBehaviorSanitizer",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mac-asan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_FLAGS": "-fsanitize=address,undefined",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "mac-tsan",
+      "displayName": "Tests under ThreadSanitizer",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mac-tsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_FLAGS": "-fsanitize=thread",
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
+      }
+    },
+    {
+      "name": "win-mingw",
+      "displayName": "Windows development build, cross-compiled with MinGW-w64 (Direct3D 12)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win-mingw",
+      "toolchainFile": "${sourceDir}/cmake/mingw-w64-x86_64.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "OMNISIGHT_BUILD_TESTS": "OFF" }
+    },
+    {
+      "name": "win-msvc",
+      "displayName": "Windows development build with Visual Studio 2022 (Direct3D 12)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/win-msvc"
+    },
+    {
+      "name": "xbox-scarlett",
+      "displayName": "Xbox Series X|S with the Microsoft GDK (not yet verified: see PLAN.md)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Gaming.Xbox.Scarlett.x64",
+      "binaryDir": "${sourceDir}/build/xbox-scarlett",
+      "cacheVariables": { "OMNISIGHT_XBOX": "ON", "OMNISIGHT_BUILD_TESTS": "OFF" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "mac", "configurePreset": "mac" },
+    { "name": "mac-asan", "configurePreset": "mac-asan" },
+    { "name": "mac-tsan", "configurePreset": "mac-tsan" },
+    { "name": "win-mingw", "configurePreset": "win-mingw" },
+    { "name": "win-msvc", "configurePreset": "win-msvc", "configuration": "Release" },
+    { "name": "xbox-scarlett", "configurePreset": "xbox-scarlett", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "mac", "configurePreset": "mac", "output": { "outputOnFailure": true } },
+    { "name": "mac-asan", "configurePreset": "mac-asan", "output": { "outputOnFailure": true } },
+    { "name": "mac-tsan", "configurePreset": "mac-tsan", "output": { "outputOnFailure": true } }
+  ]
+}

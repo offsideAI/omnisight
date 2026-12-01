@@ -1,0 +1,1631 @@
+/* The dock offers two input choices; detail lives in the panels. */
+#command-dock > #omnisight-voice-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.65rem;
+  margin: 0;
+  padding: 0 0.6rem;
+}
+#command-dock
+  #omnisight-voice-control
+  > :is(
+    .omnisight-voice-heading,
+    .omnisight-voice-visualizer,
+    .omnisight-voice-readout
+  ),
+#command-dock #omnisight-voice-control > .omnisight-voice-provider-field {
+  display: none;
+}
+#command-dock #omnisight-voice-button,
+#command-dock #omnisight-chat-button {
+  position: static;
+  display: grid;
+  grid-template-rows: 2.45rem 0.55rem;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 3rem;
+  height: 3.2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  box-shadow: none;
+}
+#command-dock #omnisight-chat-button > svg {
+  box-sizing: border-box;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0.48rem;
+  border: 1px solid rgba(232, 234, 237, 0.36);
+  border-radius: 0.65rem;
+  background: rgba(232, 234, 237, 0.04);
+  box-shadow:
+    0 0 0 0.18rem rgba(232, 234, 237, 0.04),
+    0 0 0.75rem rgba(232, 234, 237, 0.08);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+#command-dock #omnisight-chat-button:hover:not(:disabled) > svg,
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  #omnisight-chat-button
+  > svg {
+  border-color: rgba(54, 220, 255, 0.48);
+  box-shadow:
+    0 0 0 0.18rem #36dcff0f,
+    0 0 0.75rem #36dcff1f;
+}
+#command-dock :is(.omnisight-mic-label, .omnisight-chat-label) {
+  margin: 0;
+  font: 0.48rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+#command-dock #omnisight-chat-button:hover,
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  #omnisight-chat-button,
+#command-dock #omnisight-voice-button:hover {
+  color: var(--accent);
+  background: rgba(54, 220, 255, 0.08);
+}
+#command-dock #omnisight-chat-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#omnisight-chat-panel {
+  position: absolute;
+  bottom: calc(100% + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(25rem, calc(100vw - 1.5rem));
+  max-height: min(34rem, calc(100dvh - 10rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: rgba(7, 22, 31, 0.97);
+  border: 1px solid rgba(54, 220, 255, 0.3);
+  border-radius: 0.9rem;
+  box-shadow: 0 1rem 3rem #0008;
+  text-align: left;
+  font: 0.8rem/1.5 var(--font-sans);
+  color-scheme: dark;
+}
+#omnisight-chat-panel[hidden],
+#omnisight-chat-panel [hidden] {
+  display: none;
+}
+#command-dock > #omnisight-voice-control[data-chat-open='true'] {
+  z-index: 102;
+}
+#command-dock
+  > #omnisight-voice-control:is(
+    [data-assistant-mode='voice'],
+    [data-assistant-mode='chat']
+  ) {
+  z-index: 104;
+}
+#omnisight-voice-control[data-chat-open='true']
+  :is(
+    .omnisight-voice-panel,
+    .omnisight-voice-card,
+    .omnisight-voice-help-tray
+  ) {
+  display: none;
+}
+.omnisight-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+.omnisight-chat-header strong {
+  font: 600 0.7rem var(--font-mono);
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+.omnisight-chat-header p {
+  margin: 0.3rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+#omnisight-chat-header-actions {
+  display: flex;
+  align-items: center;
+}
+#omnisight-chat-header-actions button {
+  position: static;
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0.3rem;
+  color: var(--text-secondary);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#omnisight-chat-close {
+  font-size: 1.25rem;
+}
+#omnisight-chat-messages {
+  min-height: 8rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+#omnisight-chat-empty {
+  text-align: center;
+  padding: 1.5rem 0.2rem;
+  color: var(--text-secondary);
+}
+#omnisight-chat-empty > span {
+  font-size: 32px;
+  color: var(--accent);
+  opacity: 0.7;
+}
+#omnisight-chat-empty h3 {
+  color: var(--text-primary);
+  margin: 0.6rem 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+#omnisight-chat-empty p {
+  margin: 0 0 1rem;
+}
+#omnisight-chat-auth-note {
+  margin: 0;
+  padding: 0 1rem 0.3rem;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+#omnisight-chat-empty button {
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: #ffffff05;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.65rem;
+  margin: 0.2rem;
+  cursor: pointer;
+  font: inherit;
+}
+.omnisight-chat-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #ffffff05;
+}
+.omnisight-chat-message[data-role='user'] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  align-self: flex-end;
+  max-width: 90%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.omnisight-chat-message small {
+  display: block;
+  margin-bottom: 0.3rem;
+  font: 0.6rem var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+#omnisight-chat-status {
+  margin: 0;
+  padding: 0.3rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+#omnisight-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0.8rem 0.8rem;
+  padding: 0.65rem;
+  border: 1px solid #36dcff40;
+  border-radius: 0.65rem;
+  background: #020a1080;
+}
+#omnisight-chat-input {
+  box-sizing: border-box;
+  field-sizing: content;
+  min-height: 2rem;
+  max-height: 7rem;
+  padding: 0.4rem 0;
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.2rem;
+}
+#omnisight-chat-form:focus-within {
+  border-color: rgba(54, 220, 255, 0.45);
+}
+#omnisight-chat-send {
+  width: 2rem;
+  height: 2rem;
+  align-self: center;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #06141b;
+  cursor: pointer;
+}
+#omnisight-chat-send:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#omnisight-voice-settings-panel .omnisight-voice-provider-field {
+  position: static;
+  display: flex;
+  width: auto;
+  margin: 0 0 0.75rem;
+  transform: none;
+}
+#omnisight-chat-panel button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#command-dock
+  #omnisight-voice-control
+  #omnisight-chat-header-actions
+  #omnisight-voice-settings-button {
+  position: static;
+  inset: auto;
+  transform: none;
+  flex: 0 0 2rem;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+}
+#omnisight-chat-header-actions {
+  flex: 0 0 auto;
+  gap: 0.25rem;
+}
+#omnisight-chat-panel .omnisight-chat-header > div:first-child {
+  min-width: 0;
+}
+
+/* Keep the original voice-card height while giving the selected mode room. */
+#command-dock > #omnisight-voice-control {
+  height: 5.35rem;
+  margin-top: -0.97rem;
+  margin-bottom: -0.97rem;
+  transition:
+    width 220ms ease,
+    flex-basis 220ms ease;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  > .omnisight-voice-visualizer {
+  display: flex;
+  order: 2;
+  width: 3.5rem;
+  height: 2rem;
+  align-self: center;
+  align-items: center;
+  transform: translateY(-0.375rem);
+  padding: 0;
+  border: 0;
+}
+#command-dock #omnisight-voice-button {
+  order: 1;
+  flex-shrink: 0;
+}
+#command-dock #omnisight-chat-button {
+  order: 3;
+  flex-shrink: 0;
+}
+#command-dock :is(#omnisight-voice-button, #omnisight-chat-button):disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background: transparent;
+  box-shadow: none;
+}
+#command-dock #omnisight-voice-control .omnisight-panel-layout {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+#command-dock #omnisight-voice-control .omnisight-panel-layout button {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  min-width: 1.65rem;
+  height: 1.8rem;
+  min-height: 1.8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+#command-dock #omnisight-voice-control .omnisight-panel-layout button:hover {
+  color: var(--accent);
+  background: #36dcff14;
+}
+#omnisight-chat-panel .omnisight-chat-header {
+  align-items: flex-start;
+  padding: 0.75rem;
+}
+#omnisight-chat-panel .omnisight-chat-header p {
+  max-width: none;
+}
+#omnisight-chat-header-actions {
+  gap: 0;
+}
+#omnisight-chat-panel {
+  width: min(25rem, calc(100vw - 1.5rem));
+}
+@media (prefers-reduced-motion: reduce) {
+  #command-dock > :is(#omnisight-voice-control) {
+    transition: none;
+  }
+}
+
+#omnisight-chat-attach {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+#omnisight-chat-attach:is(:hover, [aria-expanded='true']) {
+  color: var(--accent);
+  background: #36dcff14;
+}
+#omnisight-chat-attach:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#omnisight-chat-attach-menu {
+  margin: 0.4rem 0.8rem;
+  padding: 0.7rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.6rem;
+  background: #020a10;
+}
+#omnisight-chat-attach-menu label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+#omnisight-chat-attach-menu select,
+#omnisight-chat-attach-menu button {
+  max-width: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.3rem;
+  color: var(--text-primary);
+  background: #10232d;
+  font: inherit;
+}
+#omnisight-chat-layer-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+#omnisight-chat-layer-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#omnisight-chat-attach-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#omnisight-chat-attach-menu p {
+  margin-bottom: 0;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+#omnisight-chat-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+}
+#omnisight-chat-attachments button,
+#omnisight-chat-attachments .chat-map-reference {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #36dcff40;
+  border-radius: 1rem;
+  background: #36dcff14;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.7rem;
+}
+#omnisight-chat-attachments button {
+  cursor: pointer;
+}
+/* The composer owns focus indication; avoid a second box around its textarea. */
+#omnisight-chat-panel #omnisight-chat-input:focus-visible {
+  /* Override the global white focus ring; the composer shows focus instead. */
+  outline: none !important;
+  box-shadow: none;
+}
+
+#omnisight-chat-restore {
+  display: none;
+}
+#omnisight-chat-panel[data-minimized='true'] {
+  width: min(15rem, calc(100vw - 1.5rem));
+  transition: width 180ms ease;
+  border-radius: 1rem;
+  overflow: visible;
+}
+#omnisight-chat-panel[data-minimized='true'] > :not(#omnisight-chat-form) {
+  display: none;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-form {
+  align-items: center;
+  margin: 0;
+  padding: 0.55rem;
+  border: 0;
+  border-radius: inherit;
+  gap: 0.4rem;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-attach {
+  display: none;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-restore {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--accent);
+  background: #36dcff14;
+  cursor: pointer;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-input {
+  height: 2rem;
+  max-height: 2rem;
+  padding: 0.4rem 0;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-send {
+  align-self: center;
+}
+
+#omnisight-chat-panel[data-minimized='true']:focus-within {
+  width: min(25rem, calc(100vw - 1.5rem));
+  border-color: rgba(54, 220, 255, 0.45);
+  box-shadow:
+    0 0.5rem 1.5rem #0006,
+    0 0 0 1px #36dcff14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #omnisight-chat-panel[data-minimized='true'] {
+    transition: none;
+  }
+}
+
+#omnisight-chat-mini-reply {
+  display: none;
+}
+#omnisight-chat-panel[data-minimized='true']
+  > #omnisight-chat-mini-reply:not([hidden]) {
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #36dcff26;
+  border-radius: 0.85rem;
+  background: rgba(12, 26, 34, 0.96);
+  box-shadow: 0 0.5rem 1.5rem #0005;
+  animation: omnisight-reply-slide 180ms ease-out;
+}
+#omnisight-chat-mini-reply header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font: 0.6rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+#omnisight-chat-expand-reply {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3rem;
+  color: var(--text-secondary);
+  background: #ffffff06;
+  cursor: pointer;
+}
+#omnisight-chat-expand-reply:hover {
+  color: var(--accent);
+  background: #36dcff14;
+}
+#omnisight-chat-mini-text {
+  margin: 0.4rem 0 0;
+  max-height: 6.5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+@keyframes omnisight-reply-slide {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #omnisight-chat-panel[data-minimized='true'] > #omnisight-chat-mini-reply {
+    animation: none;
+  }
+}
+
+#omnisight-voice-control > .omnisight-chat-thinking {
+  display: none;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  > .omnisight-chat-thinking {
+  display: flex;
+  order: 2;
+  flex: 0 0 3.5rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transform: translateY(-0.375rem);
+}
+.omnisight-chat-thinking span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.3;
+}
+#omnisight-voice-control[data-chat-busy='true'] .omnisight-chat-thinking span {
+  animation: omnisight-thinking-pulse 1.2s ease-in-out infinite;
+}
+#omnisight-voice-control .omnisight-chat-thinking span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+#omnisight-voice-control .omnisight-chat-thinking span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+@keyframes omnisight-thinking-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.95;
+    transform: translateY(-0.2rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #omnisight-voice-control[data-chat-busy='true']
+    .omnisight-chat-thinking
+    span {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+#omnisight-voice-control .omnisight-voice-panel #omnisight-chat-back[hidden] {
+  display: none;
+}
+#omnisight-voice-control
+  .omnisight-voice-panel
+  :is(#omnisight-chat-back, #omnisight-voice-back) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.45rem;
+  border: 1px solid #36dcff66;
+  border-radius: 0.45rem;
+  background: #36dcff1f;
+  color: var(--accent);
+  font: 600 0.75rem var(--font-sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+#omnisight-voice-control
+  .omnisight-voice-panel
+  :is(#omnisight-chat-back, #omnisight-voice-back):hover {
+  background: #36dcff33;
+}
+#omnisight-chat-back:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+#omnisight-voice-panel[data-context='chat'] .omnisight-voice-panel-title {
+  display: none;
+}
+
+#omnisight-chat-send .omnisight-chat-stop-icon {
+  display: none;
+}
+#omnisight-chat-send[data-busy='true'] .omnisight-chat-enter-icon {
+  display: none;
+}
+#omnisight-chat-send[data-busy='true'] .omnisight-chat-stop-icon {
+  display: block;
+}
+
+.omnisight-chat-message[data-role='user'] small {
+  order: 2;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0.4rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #132630;
+  font-size: 0;
+  letter-spacing: 0;
+}
+.omnisight-chat-message[data-role='user'] small::after {
+  content: '';
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='3.5'/%3E%3Cpath d='M5 21v-2a7 7 0 0 1 14 0v2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.omnisight-chat-message[data-role='user'] > span {
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #36dcff14;
+  border: 1px solid #36dcff20;
+}
+
+.omnisight-chat-message[data-role='assistant'] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0;
+  background: transparent;
+}
+.omnisight-chat-message[data-role='assistant'] > span {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #ffffff05;
+}
+.omnisight-chat-message[data-role='assistant'] small {
+  order: 0;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0.4rem 0 0;
+  border-radius: 0.45rem;
+  background: #10242e url('/logo.svg') center / 1.45rem 1.45rem no-repeat;
+  font-size: 0;
+  letter-spacing: 0;
+}
+
+/* Raised teal instrument dock, with quiet detail and real activity indicators. */
+#command-dock,
+#command-dock:has(#omnisight-voice-control[data-assistant-mode]) {
+  --dock-voice-width: 11rem;
+}
+#command-dock > #omnisight-voice-control {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem 0.85rem;
+  border: 1px solid rgba(54, 220, 255, 0.32);
+  border-radius: 1.35rem;
+  background: linear-gradient(
+    155deg,
+    rgba(14, 39, 50, 0.98),
+    rgba(7, 25, 35, 0.98) 70%
+  );
+  box-shadow:
+    inset 0 0 0 1px #8ae5f00a,
+    inset 0 1px 0 #c3f5ff14,
+    0 8px 24px #0006,
+    0 0 18px #36dcff12;
+}
+#command-dock #omnisight-voice-button,
+#command-dock #omnisight-chat-button {
+  color: #a8c5ce;
+  transform: translateY(0.1rem);
+}
+#command-dock #omnisight-voice-control .omnisight-mic-orbit,
+#command-dock #omnisight-chat-button > svg {
+  border-color: #90b7c366;
+  background: linear-gradient(145deg, #1a3743, #0b202b);
+  box-shadow:
+    0 0 0 3px #061d2980,
+    0 0 0 4px #a4e7f029,
+    inset 0 1px 3px #c6f5ff12,
+    0 3px 7px #0006;
+}
+#command-dock #omnisight-voice-control > .omnisight-chat-thinking,
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  > .omnisight-chat-thinking {
+  display: flex;
+  position: absolute;
+  top: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 0.3rem;
+  gap: 0.35rem;
+  align-items: center;
+}
+#omnisight-voice-control[data-assistant-mode='idle']
+  .omnisight-chat-thinking
+  span:first-child {
+  opacity: 0.7;
+}
+#command-dock #omnisight-voice-control > .omnisight-voice-visualizer,
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  > .omnisight-voice-visualizer {
+  position: absolute;
+  display: flex;
+  bottom: 0.45rem;
+  left: 1rem;
+  right: 1rem;
+  width: auto;
+  height: 0.6rem;
+  transform: none;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  opacity: 0.8;
+}
+#command-dock
+  #omnisight-voice-control:not([data-assistant-mode='voice'])
+  > .omnisight-voice-visualizer
+  span {
+  height: 5px;
+  animation: none;
+  opacity: 0.4;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  > .omnisight-voice-visualizer {
+  opacity: 0.25;
+}
+
+#omnisight-voice-control #omnisight-voice-panel {
+  width: min(25rem, calc(100vw - 1.5rem));
+}
+#omnisight-voice-panel .omnisight-voice-panel-header [role='tablist'] {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/* Bring the selected mode's indicator between the two controls. */
+#command-dock:has(
+  #omnisight-voice-control:is(
+    [data-assistant-mode='chat'],
+    [data-assistant-mode='voice']
+  )
+) {
+  --dock-voice-width: 14rem;
+}
+#command-dock
+  > #omnisight-voice-control:is(
+    [data-assistant-mode='chat'],
+    [data-assistant-mode='voice']
+  ) {
+  justify-content: space-between;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  > .omnisight-chat-thinking {
+  top: 50%;
+  height: 2rem;
+  gap: 0.5rem;
+  transform: translate(-50%, -50%);
+}
+#omnisight-voice-control[data-assistant-mode='chat']
+  .omnisight-chat-thinking
+  span {
+  width: 0.6rem;
+  height: 0.6rem;
+  opacity: 0.65;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  > .omnisight-voice-visualizer {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: 3.75rem;
+  height: 2rem;
+  gap: 2px;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  > .omnisight-voice-visualizer
+  span {
+  min-height: 6px;
+  max-height: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #command-dock #omnisight-voice-control > .omnisight-chat-thinking {
+    transition:
+      top 220ms ease,
+      height 220ms ease,
+      transform 220ms ease,
+      gap 220ms ease;
+  }
+  #omnisight-voice-control .omnisight-chat-thinking span {
+    transition:
+      width 220ms ease,
+      height 220ms ease;
+  }
+}
+
+#omnisight-chat-panel .omnisight-chat-message > span,
+#omnisight-chat-panel #omnisight-chat-input,
+#omnisight-chat-panel #omnisight-chat-mini-text {
+  color: #dcebf0;
+  font-size: 13px;
+}
+#omnisight-chat-suggestions {
+  padding: 0 14px 8px;
+}
+#omnisight-chat-suggestions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+#omnisight-chat-suggestions small {
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+#omnisight-chat-suggestions button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 5px 8px;
+  border: 1px solid #70c8dd26;
+  border-radius: 6px;
+  color: #b4cdd5;
+  background: #36dcff08;
+  font: 11px var(--font-sans);
+  cursor: pointer;
+}
+#omnisight-chat-suggestions button:hover {
+  background: #36dcff18;
+}
+#omnisight-chat-panel[data-minimized='true'] #omnisight-chat-suggestions {
+  display: none;
+}
+
+#omnisight-voice-panel .omnisight-voice-preference-toggle {
+  min-height: 2.2rem;
+}
+#omnisight-voice-panel .omnisight-voice-timeout-group {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+}
+
+#command-dock > #omnisight-voice-control[data-assistant-mode='idle']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 2rem;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(
+    transparent,
+    rgba(145, 190, 204, 0.35) 25%,
+    rgba(145, 190, 204, 0.35) 75%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+@property --omnisight-edge-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.omnisight-active-border {
+  display: none;
+}
+#command-dock
+  > #omnisight-voice-control:is(
+    [data-assistant-mode='voice'],
+    [data-assistant-mode='chat']
+  )
+  > .omnisight-active-border {
+  display: block;
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--omnisight-edge-angle),
+    transparent 0deg,
+    #36dcff18 55deg,
+    #36dcffb3 90deg,
+    #b6f5ff 105deg,
+    transparent 145deg,
+    transparent 220deg,
+    #36dcff70 270deg,
+    transparent 310deg
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+/* The edge orbits only while voice is live or a chat reply is on its way;
+   an idle or minimized chat keeps it still. Touch screens and reduced
+   motion keep it still too. */
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  #command-dock
+    > #omnisight-voice-control:is(
+      [data-assistant-mode='voice'],
+      [data-assistant-mode='chat'][data-chat-busy='true']
+    )
+    > .omnisight-active-border {
+    animation: omnisight-border-orbit 4s linear infinite;
+  }
+}
+@keyframes omnisight-border-orbit {
+  to {
+    --omnisight-edge-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #command-dock > #omnisight-voice-control > .omnisight-active-border {
+    animation: none;
+    --omnisight-edge-angle: 45deg;
+  }
+}
+
+/* A rounded, tapered waveform; live audio still owns each bar's height. */
+#command-dock #omnisight-voice-control > .omnisight-voice-visualizer {
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  filter: drop-shadow(0 0 3px #36dcff24);
+}
+#command-dock #omnisight-voice-control > .omnisight-voice-visualizer span {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a3edf4, #42bfd7 55%, #238ba8);
+  box-shadow: none;
+  transform-origin: center;
+  transform: scaleY(calc(0.4 + min(var(--bar), 14 - var(--bar)) * 0.085));
+  transition:
+    height 120ms ease-out,
+    opacity 180ms ease-out;
+}
+#command-dock
+  #omnisight-voice-control:not([data-assistant-mode='voice'])
+  > .omnisight-voice-visualizer {
+  left: 50%;
+  right: auto;
+  width: 4.5rem;
+  height: 0.75rem;
+  transform: translateX(-50%);
+}
+#command-dock
+  #omnisight-voice-control:not([data-assistant-mode='voice'])
+  > .omnisight-voice-visualizer
+  span {
+  height: 7px;
+  opacity: 0.4;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  > .omnisight-voice-visualizer {
+  width: 4rem;
+  height: 2rem;
+}
+#command-dock
+  #omnisight-voice-control[data-speaker='user']
+  > .omnisight-voice-visualizer
+  span {
+  background: linear-gradient(180deg, #f4dcab, #d9ac61);
+}
+@media (prefers-reduced-motion: reduce) {
+  #command-dock #omnisight-voice-control > .omnisight-voice-visualizer span {
+    transition: none;
+  }
+}
+
+/* Errors use the alert tray without changing the two-button dock layout. */
+#command-dock #omnisight-voice-control[data-status='error'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 1.35rem;
+}
+#command-dock
+  #omnisight-voice-control[data-status='error']
+  > .omnisight-voice-readout {
+  display: none;
+}
+
+#omnisight-voice-settings-panel > .omnisight-voice-provider-field {
+  position: static;
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  margin: 4px 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#omnisight-voice-settings-panel > .omnisight-voice-provider-field[hidden] {
+  display: none;
+}
+#omnisight-voice-settings-panel > .omnisight-voice-provider-field {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: inherit;
+  color: var(--text-primary);
+}
+#omnisight-voice-settings-panel > .omnisight-voice-provider-field select {
+  flex: 0 1 10rem;
+  width: 10rem;
+  min-width: 0;
+  font: inherit;
+}
+
+/* Keep connection/turn state beside the selected mode's indicator. */
+#command-dock #omnisight-assistant-phase {
+  position: absolute;
+  top: calc(50% + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 6rem;
+  color: #a8c5ce;
+  font: 8px/1.2 var(--font-mono, monospace);
+  text-align: center;
+  pointer-events: none;
+}
+#command-dock #omnisight-assistant-phase:empty {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #command-dock
+    #omnisight-voice-control[data-assistant-mode='voice'][data-status='connecting']
+    > .omnisight-voice-visualizer
+    span {
+    animation: omnisight-voice-connecting 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--bar) * 60ms);
+  }
+}
+@keyframes omnisight-voice-connecting {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#omnisight-voice-control :is(#omnisight-chat-panel, #omnisight-voice-panel) {
+  max-width: calc(100vw - 1rem);
+}
+
+/* Settings opened from chat: same frame as chat, chat options first, then
+   the voice preferences, the only pointer route to them while Preview is off. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-context='chat']
+  :is(.omnisight-voice-panel-tabs, .omnisight-panel-layout),
+#omnisight-voice-panel:not([data-context='chat']) #omnisight-settings-chat {
+  display: none;
+}
+#omnisight-voice-panel[data-context='chat'] #omnisight-settings-voice {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+}
+#omnisight-voice-control
+  #omnisight-voice-panel[data-context='chat']:not([data-minimized]) {
+  width: var(--chat-frame-width, min(25rem, calc(100vw - 1.5rem)));
+  height: var(--chat-frame-height, auto);
+  max-height: none;
+}
+#omnisight-voice-panel[data-context='chat'] .omnisight-voice-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Minimized voice reads like chat's minimized reply card. */
+#command-dock #omnisight-voice-control #omnisight-voice-panel[data-minimized] {
+  width: min(15rem, calc(100vw - 1rem));
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  justify-content: center;
+  gap: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #36dcff26;
+  border-radius: 0.85rem;
+  background: rgba(12, 26, 34, 0.96);
+  box-shadow: 0 0.5rem 1.5rem #0005;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-panel-header {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-panel-title {
+  color: var(--text-secondary);
+  font: 0.6rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-panel-header
+  button:not(#omnisight-chat-back, #omnisight-voice-back) {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  min-height: 1.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3rem;
+  color: var(--text-secondary);
+  background: #ffffff06;
+  box-shadow: none;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-panel-header
+  button:not(#omnisight-chat-back, #omnisight-voice-back):hover {
+  color: var(--accent);
+  background: #36dcff14;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  :is(.omnisight-voice-panel-body, .omnisight-voice-panel-tabs) {
+  display: none;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel:not([data-context='chat'])
+  #omnisight-chat-back {
+  display: none;
+}
+
+/* Title leads; tabs, layout and close group on the right. */
+#omnisight-voice-panel .omnisight-voice-panel-title {
+  margin-right: auto;
+}
+
+/* Minimized voice previews the last sentence from each side. */
+.omnisight-voice-mini {
+  display: none;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-mini {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]:has(
+    .omnisight-voice-mini p:not([hidden])
+  ) {
+  width: min(25rem, calc(100vw - 1rem));
+}
+.omnisight-voice-mini p {
+  display: flex;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font: 0.75rem/1.5 var(--font-sans);
+}
+.omnisight-voice-mini p[hidden] {
+  display: none;
+}
+.omnisight-voice-mini-who {
+  flex: 0 0 2.25rem;
+  padding-top: 0.15rem;
+  color: var(--text-secondary);
+  font: 0.6rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.omnisight-voice-mini p > span:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The mode not in use steps back until pointed at. */
+#command-dock
+  #omnisight-voice-control
+  :is(#omnisight-voice-button, #omnisight-chat-button) {
+  transition: opacity 160ms ease;
+}
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='voice']
+  #omnisight-chat-button:not(:hover, :focus-visible),
+#command-dock
+  #omnisight-voice-control[data-assistant-mode='chat']
+  #omnisight-voice-button:not(:hover, :focus-visible) {
+  opacity: 0.4;
+}
+
+/* A focused tab that is already selected shows one highlight, not two. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  [role='tab'][aria-selected='true']:is(:focus, :focus-visible) {
+  outline: none !important;
+  box-shadow:
+    0 0 0 1px currentColor,
+    0 -2px 0 currentColor inset;
+}
+
+/* Minimized, like chat's reply card: the preview reads above and the
+   controls sit at the bottom. The expanded panel keeps its header on top. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-panel-header {
+  order: 2;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-minimized]
+  .omnisight-voice-mini {
+  order: 1;
+  margin: 0 0 0.4rem;
+}
+
+/* Assistant panels share the left panels' glass surface (layers.css). */
+:root #omnisight-voice-control {
+  --assistant-glass: var(--glass-bg);
+  --assistant-glass-border: var(--glass-border);
+  --assistant-glass-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+:root
+  #command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-panel,
+    #omnisight-voice-panel,
+    #omnisight-voice-panel[data-minimized],
+    #omnisight-chat-panel[data-minimized='true'] > #omnisight-chat-mini-reply
+  ) {
+  background: var(--assistant-glass);
+  border-color: var(--assistant-glass-border);
+  box-shadow: var(--assistant-glass-shadow);
+}
+/* The mini reply sits inside the chat panel, whose own blur makes it the
+   backdrop root: a blur on the reply could not reach the map. */
+:root
+  #command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-panel,
+    #omnisight-voice-panel,
+    #omnisight-voice-panel[data-minimized]
+  ) {
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+:root
+  #command-dock
+  #omnisight-voice-control
+  #omnisight-chat-panel[data-minimized='true']:focus-within {
+  border-color: rgba(54, 220, 255, 0.45);
+}
+
+/* A backdrop-filter on the voice control would stop the panels inside it
+   from blurring the map, so its own blur moves to a layer behind it. */
+:root #command-dock > #omnisight-voice-control {
+  isolation: isolate;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root #command-dock > #omnisight-voice-control::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+/* The empty voice preview suggests a few things to say until voice starts. */
+.omnisight-voice-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font: 0.75rem/1.4 var(--font-sans);
+}
+.omnisight-voice-hints small {
+  flex-basis: 100%;
+  text-align: center;
+  font: 0.6rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.omnisight-voice-hints q {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.45rem;
+  color: var(--text-primary);
+}
+#omnisight-voice-preview-empty[hidden] + .omnisight-voice-hints,
+#omnisight-voice-control[data-voice-exchange] .omnisight-voice-hints {
+  display: none;
+}
+
+/* One icon-button style across the chat and voice headers: plain at rest,
+   a soft fill on hover, accent only when the button is active. */
+#command-dock #omnisight-voice-control #omnisight-voice-preview-tab {
+  display: none;
+}
+#command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-header-actions,
+    #omnisight-voice-panel:not([data-minimized]) .omnisight-voice-panel-header
+  )
+  button:not(
+    #omnisight-chat-back,
+    #omnisight-voice-back,
+    #omnisight-voice-preview-tab
+  ) {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  color: var(--text-secondary);
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+#command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-header-actions,
+    #omnisight-voice-panel:not([data-minimized]) .omnisight-voice-panel-header
+  )
+  button:not(
+    #omnisight-chat-back,
+    #omnisight-voice-back,
+    #omnisight-voice-preview-tab
+  ):hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+#command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-header-actions,
+    #omnisight-voice-panel:not([data-minimized]) .omnisight-voice-panel-header
+  )
+  button:not(
+    #omnisight-chat-back,
+    #omnisight-voice-back,
+    #omnisight-voice-preview-tab
+  ):is([aria-pressed='true'], [aria-selected='true']) {
+  color: var(--accent);
+  background: rgba(54, 220, 255, 0.12);
+  border-color: rgba(54, 220, 255, 0.35);
+}
+#command-dock
+  #omnisight-voice-control
+  :is(
+    #omnisight-chat-header-actions,
+    #omnisight-voice-panel:not([data-minimized]) .omnisight-voice-panel-header
+  )
+  button:not(
+    #omnisight-chat-back,
+    #omnisight-voice-back,
+    #omnisight-voice-preview-tab
+  ):is([aria-pressed='true'], [aria-selected='true']):is(
+    :focus,
+    :focus-visible
+  ) {
+  outline: none !important;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+/* Keyboard focus on Back to chat uses the accent, matching the button. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  :is(#omnisight-chat-back, #omnisight-voice-back):focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* Inside the panel, the reply card's own title and close repeat the
+   panel's; its status stays. The standalone card keeps both. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-preview-panel
+  :is(.omnisight-voice-card-kicker, #omnisight-voice-card-dismiss) {
+  display: none;
+}
+
+/* Voice Settings follow chat Settings: Back to voice and close only. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  #omnisight-voice-back {
+  display: none;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-view='settings']:not(
+    [data-context='chat'],
+    [data-minimized]
+  )
+  #omnisight-voice-back {
+  display: inline-flex;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel[data-view='settings']:not(
+    [data-context='chat'],
+    [data-minimized]
+  )
+  :is(
+    .omnisight-voice-panel-title,
+    .omnisight-voice-panel-tabs,
+    .omnisight-panel-layout
+  ) {
+  display: none;
+}
+
+/* Voice header buttons follow chat's order: minimize, settings, close. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  .omnisight-voice-panel-header
+  .omnisight-panel-layout {
+  order: 1;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  .omnisight-voice-panel-header
+  .omnisight-voice-panel-tabs {
+  order: 2;
+  margin-left: 0;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  .omnisight-voice-panel-header
+  #omnisight-voice-settings-close {
+  order: 3;
+}
+
+/* The empty voice preview centres like chat's empty state. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-preview-panel
+  #omnisight-voice-preview-empty {
+  padding-top: 0.5rem;
+  text-align: center;
+}
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-preview-panel
+  .omnisight-voice-hints {
+  padding-bottom: 0.5rem;
+}
+
+/* Inside the voice panel the reply card sits on the panel's glass; its own
+   standalone blur would draw a grey box there. */
+#command-dock
+  #omnisight-voice-control
+  #omnisight-voice-panel
+  .omnisight-voice-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* From 1200px the dock sits 74px up (command-dock.css), 74px - 2vh higher
+   than the bottom-edge dock this height budget was written for. */
+@media (min-width: 1200px) {
+  #omnisight-chat-panel {
+    max-height: min(34rem, calc(100dvh - 10rem - 74px + 2vh));
+  }
+}

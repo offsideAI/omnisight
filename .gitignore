@@ -1,0 +1,30 @@
+# Repo-wide ignores. Each project keeps its own rules next to its code:
+#   omnisight-legacy-src/.gitignore, omnisight-web-src/.gitignore,
+#   omnisight-xbox-src/.gitignore
+#
+# Keep this file to things that are never source in any project. Do NOT add
+# build/, dist/ or output/ here: omnisight-web-src/build/ is tracked source.
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# Credentials. .env.example files are tracked templates.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Local Claude Code settings
+.claude/settings.local.json

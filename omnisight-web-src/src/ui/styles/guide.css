@@ -1,0 +1,410 @@
+/* ── "Show me how" guide ───────────────────────────────────────────────
+   A spotlight dims everything but the control to press and frames it with
+   tactical corner brackets; a second frame marks a part of it (a layer's
+   switch). A glass callout beside it, with an arrow to the target, says
+   what to do and how far along the walk is. Clicks pass through to the
+   app: the guide only points. */
+.omnisight-guide {
+  --omnisight-guide-accent: #ff9f43;
+  --omnisight-guide-accent-soft: rgba(255, 159, 67, 0.5);
+  position: fixed;
+  z-index: 400;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Spotlight ── */
+.omnisight-guide-ring {
+  position: fixed;
+  border: 1px solid rgba(255, 159, 67, 0.28);
+  border-radius: 8px;
+  box-shadow: 0 0 0 200vmax rgba(3, 8, 14, 0.55);
+  opacity: 0;
+  transition:
+    left 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 160ms ease;
+}
+
+/* Corner brackets, drawn as eight short gradient strokes. */
+.omnisight-guide-ring::before {
+  position: absolute;
+  inset: -3px;
+  background:
+    linear-gradient(var(--omnisight-guide-accent) 0 0) top left / 12px 2px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) top left / 2px 12px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) top right / 12px 2px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) top right / 2px 12px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) bottom left / 12px 2px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) bottom left / 2px 12px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) bottom right / 12px 2px,
+    linear-gradient(var(--omnisight-guide-accent) 0 0) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+  content: '';
+  filter: drop-shadow(0 0 4px rgba(255, 159, 67, 0.6));
+}
+
+/* A soft ping that grows out of the frame: "press here". */
+.omnisight-guide-ring > i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--omnisight-guide-accent-soft);
+  border-radius: inherit;
+  animation: omnisight-guide-ping 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+/* A second frame inside the spotlight does not dim the screen again. */
+.omnisight-guide-ring--sub {
+  border-color: rgba(255, 159, 67, 0.4);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.omnisight-guide-ring--sub::before {
+  inset: -2px;
+  background-size:
+    8px 2px,
+    2px 8px,
+    8px 2px,
+    2px 8px,
+    8px 2px,
+    2px 8px,
+    8px 2px,
+    2px 8px;
+}
+
+/* ── Callout ── */
+.omnisight-guide-callout {
+  position: fixed;
+  width: 280px;
+  padding: 0.7rem 0.8rem 0.65rem;
+  color: rgba(232, 238, 242, 0.95);
+  background: rgba(40, 44, 52, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    left 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 180ms ease,
+    transform 180ms ease;
+  pointer-events: auto;
+}
+
+.omnisight-guide.visible .omnisight-guide-callout {
+  opacity: 1;
+  transform: none;
+}
+
+/* A leader line from the callout to the target's frame, ending in a dot. */
+.omnisight-guide-callout::before,
+.omnisight-guide-callout::after {
+  position: absolute;
+  top: var(--omnisight-guide-arrow-y, 50%);
+  content: '';
+  transition: top 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.omnisight-guide-callout::before {
+  width: 18px;
+  height: 1px;
+  background: var(--omnisight-guide-accent);
+  box-shadow: 0 0 6px rgba(255, 159, 67, 0.7);
+}
+
+.omnisight-guide-callout::after {
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  background: var(--omnisight-guide-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 159, 67, 0.9);
+}
+
+.omnisight-guide-callout[data-side='right']::before {
+  right: 100%;
+}
+
+.omnisight-guide-callout[data-side='right']::after {
+  right: calc(100% + 15px);
+}
+
+.omnisight-guide-callout[data-side='left']::before {
+  left: 100%;
+}
+
+.omnisight-guide-callout[data-side='left']::after {
+  left: calc(100% + 15px);
+}
+
+.omnisight-guide-callout[data-side='none']::before,
+.omnisight-guide-callout[data-side='none']::after {
+  display: none;
+}
+
+/* The edge the line leaves from picks up the accent. */
+.omnisight-guide-callout[data-side='right'] {
+  border-left-color: rgba(255, 159, 67, 0.55);
+}
+
+.omnisight-guide-callout[data-side='left'] {
+  border-right-color: rgba(255, 159, 67, 0.55);
+}
+
+/* Header: what this walk is about, how far along, and a close. */
+.omnisight-guide-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.omnisight-guide-title,
+.omnisight-guide-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.omnisight-guide-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--omnisight-guide-accent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omnisight-guide-count {
+  color: rgba(214, 220, 226, 0.55);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06rem;
+}
+
+/* Shares close-button.css: no padding, border or background, a pointer. */
+.omnisight-guide-close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: -2px -4px 0 0;
+  color: rgba(214, 220, 226, 0.55);
+  font-size: 0.95rem;
+  line-height: 1;
+  border-radius: 5px;
+}
+
+.omnisight-guide-close:hover,
+.omnisight-guide-close:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Progress: one segment per step. */
+.omnisight-guide-progress {
+  display: flex;
+  gap: 3px;
+  margin: 0.45rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.omnisight-guide-progress li {
+  flex: 1;
+  height: 2px;
+  background: rgba(214, 220, 226, 0.16);
+  border-radius: 2px;
+  transition: background 220ms ease;
+}
+
+.omnisight-guide-progress li.done {
+  background: rgba(255, 159, 67, 0.55);
+}
+
+.omnisight-guide-progress li.current {
+  background: var(--omnisight-guide-accent);
+  box-shadow: 0 0 6px rgba(255, 159, 67, 0.6);
+}
+
+.omnisight-guide-callout.swap .omnisight-guide-body {
+  animation: omnisight-guide-swap 260ms ease both;
+}
+
+.omnisight-guide-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* "Press the highlighted control", with a live dot. */
+.omnisight-guide-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0;
+  color: rgba(214, 220, 226, 0.6);
+  font-size: 0.68rem;
+}
+
+.omnisight-guide-hint[hidden] {
+  display: none;
+}
+
+.omnisight-guide-hint-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--omnisight-guide-accent);
+  border-radius: 50%;
+  animation: omnisight-guide-blink 1.4s ease-in-out infinite;
+}
+
+/* Footer: the Esc hint on the left, the buttons on the right. */
+.omnisight-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.omnisight-guide-actions > span {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.omnisight-guide-keys {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: rgba(214, 220, 226, 0.45);
+  font-size: 0.62rem;
+}
+
+.omnisight-guide-keys[hidden] {
+  display: none;
+}
+
+/* With the Esc hint gone, the offer's buttons sit on the right. */
+.omnisight-guide-actions > span:only-of-type {
+  margin-left: auto;
+}
+
+.omnisight-guide-keys kbd {
+  padding: 0.05rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  border: 1px solid rgba(214, 220, 226, 0.22);
+  border-radius: 4px;
+}
+
+.omnisight-guide-actions button {
+  padding: 0.28rem 0.6rem;
+  color: #1a1206;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--omnisight-guide-accent);
+  border: 1px solid var(--omnisight-guide-accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.omnisight-guide-actions button[hidden] {
+  display: none;
+}
+
+.omnisight-guide-actions button:hover,
+.omnisight-guide-actions button:focus-visible {
+  background: #ffb36b;
+  border-color: #ffb36b;
+}
+
+/* Secondary buttons: skip a step that waits, or decline the offer. */
+.omnisight-guide-actions button.quiet,
+.omnisight-guide-actions .omnisight-guide-skip {
+  color: rgba(214, 220, 226, 0.75);
+  font-weight: 400;
+  background: none;
+  border-color: rgba(214, 220, 226, 0.2);
+}
+
+.omnisight-guide-actions button.quiet:hover,
+.omnisight-guide-actions button.quiet:focus-visible,
+.omnisight-guide-actions .omnisight-guide-skip:hover,
+.omnisight-guide-actions .omnisight-guide-skip:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 159, 67, 0.6);
+}
+
+@keyframes omnisight-guide-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes omnisight-guide-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes omnisight-guide-swap {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omnisight-guide-ring,
+  .omnisight-guide-callout,
+  .omnisight-guide-callout::before {
+    transition: none;
+  }
+
+  .omnisight-guide-ring > i,
+  .omnisight-guide-hint-dot,
+  .omnisight-guide-callout.swap .omnisight-guide-body {
+    animation: none;
+  }
+}
+
+/* The guide's live status: read by screen readers, not shown. */
+.omnisight-guide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

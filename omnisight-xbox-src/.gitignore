@@ -1,0 +1,41 @@
+# Build trees. Every preset in CMakePresets.json builds under build/<preset>,
+# and tests, screenshots and the live smoke run write only beneath it.
+/build/
+# Visual Studio's default CMake output when opened without a preset.
+/out/
+
+# Per-developer CMake and IDE files
+CMakeUserPresets.json
+CMakeSettings.json
+compile_commands.json
+.vs/
+.vscode/
+.idea/
+*.vcxproj.user
+*.suo
+
+# Compiler output that can land outside build/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+# Compiled shaders (dxc/fxc); the .hlsl sources are what is tracked.
+*.cso
+*.dxil
+*.spv
+
+# Xbox packaging output (makepkg) and the loose layout it is built from
+/packaging/layout/
+*.xvc
+*.msixvc
+*.ekb
+*_Validator.xml
+
+# Scripts
+__pycache__/
+*.pyc
+
+# Runtime leftovers: fileio writes to <name>.tmp then renames
+*.tmp
+.DS_Store
