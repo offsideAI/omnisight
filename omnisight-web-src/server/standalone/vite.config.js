@@ -4,6 +4,7 @@ import { resolveAllowedHosts } from '../../build/allowedHosts.js';
 import { createBrowserViteConfig } from '../../build/vite.js';
 import { localProviderPlugins } from '../providers/local.js';
 import { localMcpPlugin } from '../mcp/plugin.js';
+import { installApiCallLog } from './api-call-log.js';
 import { apiNotFoundPlugin } from './api-not-found.js';
 import { conformanceReferencesPlugin } from './conformance-references.js';
 import { googleTokenUnavailablePlugin } from './google-token-unavailable.js';
@@ -38,6 +39,8 @@ export function standaloneConfig(
   { nominatimStorageDir } = {},
 ) {
   applyEnvFiles(() => loadEnv(mode, root, ''));
+  // After the env files, so the flag can live in .env.
+  installApiCallLog(process.env);
   const tools = standaloneVoiceTools();
   return createBrowserViteConfig({
     plugins: [
