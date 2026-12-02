@@ -84,8 +84,10 @@ CPU: Direct3D 12 with the console extensions, GameInput, XCurl, XAudio2. UWP
 apps on Xbox run in a constrained container (limited GPU share, memory caps,
 D3D11-class feature set by default) — the opposite of "fully high-performance".
 **Cost.** The console half of the GDK (GDKX) is only available to registered
-Xbox developers (ID@Xbox or the Creators route for the retail console). You
-need that access to build for the console.
+Xbox developers (ID@Xbox or a managed partner). You need that access, and a
+devkit, to build for and run on the console. **A retail console in Dev Mode
+cannot run this build**: Dev Mode only runs UWP apps, so reaching it would
+need a separate UWP host over the same portable core (not written).
 **Rejected.** UWP/Dev Mode (performance ceiling); a web view or WebView2 host
 around the existing web app (not native, poor controller support, and the
 user asked for native APIs); Unity/Unreal (a 100 MB+ runtime for an app whose
